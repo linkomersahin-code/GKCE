@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bir kız ismi yaz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Full-screen canvas for stars, explosion shards, sparks & firework heart -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle light flash layer on bar explosion -->
+  <div id="flash-overlay" aria-hidden="true"></div>
+
+  <!-- Minimal top-right sound toggle (icon only) -->
+  <button id="sound-toggle" class="icon-btn" type="button" aria-label="Sesi aç veya kapat" title="Ses">
+    <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+    </svg>
+    <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <line x1="23" y1="9" x2="17" y2="15"></line>
+      <line x1="17" y1="9" x2="23" y2="15"></line>
+    </svg>
+  </button>
+
+  <!-- Main centered stage -->
+  <main id="stage" class="stage">
+    <!-- Vertical rising bar -->
+    <div id="bar-wrapper" class="bar-wrapper">
+      <div id="bar-glow" class="bar-glow" aria-hidden="true"></div>
+
+      <div id="bar-shell" class="bar-shell" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <!-- Subtle calibration ticks -->
+        <div class="bar-ticks" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+
+        <!-- Rising liquid fill -->
+        <div id="bar-fill" class="bar-fill">
+          <div class="bar-fill-shine"></div>
+          <div class="bar-fill-surface"></div>
+        </div>
+
+        <!-- Glass highlight -->
+        <div class="bar-glass-glare" aria-hidden="true"></div>
+
+        <!-- Crack lines revealed during Gökçe overload -->
+        <svg id="bar-cracks" class="bar-cracks" viewBox="0 0 80 300" preserveAspectRatio="none" aria-hidden="true">
+          <path class="crack-path c1" d="M40 12 L31 44 L45 76 L26 118 L43 154 L28 205 L44 252" />
+          <path class="crack-path c2" d="M31 44 L10 62 L2 78" />
+          <path class="crack-path c3" d="M45 76 L68 92 L78 110" />
+          <path class="crack-path c4" d="M26 118 L6 135 L18 164" />
+          <path class="crack-path c5" d="M43 154 L72 172 L60 202" />
+          <path class="crack-path c6" d="M28 205 L8 228" />
+          <path class="crack-path c7" d="M40 12 L58 34 L76 28" />
+        </svg>
+      </div>
+
+      <!-- Subtle floating level readout (hidden until a name is entered) -->
+      <div id="bar-value" class="bar-value" aria-live="polite"></div>
+    </div>
+
+    <!-- Minimal input box: ONLY "Bir kız ismi yaz" -->
+    <form id="name-form" class="input-form" autocomplete="off">
+      <div class="input-box">
+        <input
+          id="name-input"
+          type="text"
+          placeholder="Bir kız ismi yaz"
+          aria-label="Bir kız ismi yaz"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="words"
+          spellcheck="false"
+          maxlength="32"
+        />
+        <button id="submit-btn" class="submit-btn" type="submit" aria-label="Gönder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Subtle reset icon button that appears gently after the firework finale -->
+  <button id="reset-btn" class="icon-btn reset-btn" type="button" aria-label="Tekrar dene" aria-hidden="true" tabindex="-1" title="Tekrar dene">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+      <polyline points="3 3 3 8 8 8"></polyline>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
